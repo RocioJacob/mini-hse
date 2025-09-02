@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    image: mini-hse-api:local
+    container_name: mini-hse-api
+    env_file: .env
+    ports:
+      - "${APP_PORT}:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 2s
+      retries: 5
+    environment:
+      - LOG_LEVEL=info
